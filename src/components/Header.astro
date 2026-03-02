@@ -1,0 +1,24 @@
+---
+import HeaderLink from './HeaderLink.astro';
+import { SITE_TITLE } from '../consts';
+import ThemeToggle from './ThemeToggle';
+---
+
+<header class="sticky top-0 z-50 w-full backdrop-blur-md bg-surface-color/80 border-b border-border-color transition-colors duration-300 h-20 flex items-center">
+  <div class="max-w-[1200px] mx-auto w-full px-6 flex items-center justify-between">
+    <h2>
+      <a href="/" class="font-serif text-3xl font-bold tracking-tight text-text-main hover:text-accent transition-colors">Pulse.</a>
+    </h2>
+    <nav class="hidden md:flex items-center space-x-8">
+      <HeaderLink href="/" class="text-sm font-medium tracking-wide uppercase text-text-muted hover:text-text-main transition-colors">Articles</HeaderLink>
+      <HeaderLink href="/categories" class="text-sm font-medium tracking-wide uppercase text-text-muted hover:text-text-main transition-colors">Categories</HeaderLink>
+      <HeaderLink href="/about" class="text-sm font-medium tracking-wide uppercase text-text-muted hover:text-text-main transition-colors">About</HeaderLink>
+    </nav>
+    <div class="flex items-center space-x-6">
+      <ThemeToggle client:load />
+      <button class="md:hidden text-text-main">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

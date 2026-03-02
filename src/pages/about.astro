@@ -1,0 +1,81 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+const team = [
+  { name: 'Alex Rivera', role: 'Lead Editor', bio: 'Former tech lead turned storyteller, exploring the human side of software.', img: '/images/avatar.png' },
+  { name: 'Sarah Chen', role: 'AI Correspondent', bio: 'Demystifying neural networks and the future of machine intelligence.', img: '/images/avatar2.png' },
+  { name: 'Marcus Doe', role: 'Security Analyst', bio: 'Keeping you informed on the latest zero-days and privacy rights.', img: '/images/avatar3.png' }
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={`About | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+  </head>
+  <body>
+    <Header />
+    <main class="pt-24 pb-24">
+      <div class="max-w-[1000px] mx-auto px-6">
+        
+        {/* Mission Statement */}
+        <section class="mb-32 text-center">
+          <h1 class="text-5xl md:text-7xl font-serif font-bold text-text-main leading-tight mb-8 text-balance">
+            Exploring the pulse of innovation, <br/> <span class="text-accent">one story at a time.</span>
+          </h1>
+          <p class="text-xl text-text-muted max-w-2xl mx-auto leading-relaxed">
+            We are a team of engineers, designers, and writers dedicated to cutting through the noise. Pulse delivers deep, technical insights with an editorial focus on clarity and aesthetics.
+          </p>
+        </section>
+
+        {/* Editorial Team */}
+        <section class="mb-32">
+          <h2 class="text-sm font-bold tracking-widest uppercase text-text-muted mb-12 text-center">The Editorial Team</h2>
+          <div class="flex flex-col md:flex-row justify-center items-center gap-12 md:gap-8">
+            {team.map((member) => (
+              <div class="flex flex-col items-center text-center max-w-xs group">
+                <div class="w-32 h-32 rounded-full overflow-hidden mb-6 ring-4 ring-offset-4 ring-offset-bg-color ring-transparent group-hover:ring-accent transition-all duration-300">
+                  <img src={member.img} alt={member.name} class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" />
+                </div>
+                <h3 class="text-xl font-serif font-bold text-text-main mb-1">{member.name}</h3>
+                <p class="text-accent text-sm font-bold uppercase tracking-wide mb-4">{member.role}</p>
+                <p class="text-text-muted text-sm leading-relaxed">{member.bio}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact Form */}
+        <section class="max-w-2xl mx-auto bg-surface-color p-8 md:p-12 rounded-3xl border border-border-color/50 shadow-2xl">
+          <h2 class="text-3xl font-serif font-bold text-text-main mb-2 text-center">Get in Touch</h2>
+          <p class="text-text-muted text-center mb-8">Pitches, tips, or just saying hello.</p>
+          
+          <form class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wide text-text-muted mb-2">Name</label>
+                <input type="text" class="w-full bg-bg-color border border-border-color rounded-lg px-4 py-3 text-text-main focus:outline-none focus:border-accent transition-colors" placeholder="Jane Doe" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wide text-text-muted mb-2">Email</label>
+                <input type="email" class="w-full bg-bg-color border border-border-color rounded-lg px-4 py-3 text-text-main focus:outline-none focus:border-accent transition-colors" placeholder="jane@example.com" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wide text-text-muted mb-2">Message</label>
+              <textarea rows="4" class="w-full bg-bg-color border border-border-color rounded-lg px-4 py-3 text-text-main focus:outline-none focus:border-accent transition-colors resize-none" placeholder="Your message here..."></textarea>
+            </div>
+            <button type="submit" class="w-full bg-text-main hover:bg-accent text-bg-color hover:text-white font-bold tracking-wide uppercase py-4 rounded-lg transition-colors shadow-lg">
+              Send Message
+            </button>
+          </form>
+        </section>
+
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

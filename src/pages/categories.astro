@@ -1,0 +1,68 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categories = ['All', 'Technology', 'AI', 'Web', 'Security', 'Design'];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={`Explore Topics | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+  </head>
+  <body>
+    <Header />
+    <main class="pt-16 pb-24">
+      <div class="max-w-[1400px] mx-auto px-6">
+        
+        <header class="mb-16 text-center">
+          <h1 class="text-4xl md:text-5xl font-serif font-bold text-text-main mb-8">Explore Topics</h1>
+          <div class="flex flex-wrap justify-center gap-4">
+            {categories.map((cat, index) => (
+              <button class={`px-6 py-2 rounded-full text-sm font-bold tracking-wide uppercase transition-colors ${index === 0 ? 'bg-accent text-white' : 'bg-surface-color text-text-muted hover:text-text-main hover:bg-border-color'}`}>
+                {cat}
+              </button>
+            ))}
+          </div>
+        </header>
+
+        {/* Masonry-style Grid */}
+        <div class="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+          {posts.map((post) => (
+            <div class="break-inside-avoid shadow-xl hover:shadow-2xl transition-shadow bg-surface-color rounded-2xl overflow-hidden group">
+              <a href={`/blog/${post.id}/`} class="block">
+                <div class="relative overflow-hidden">
+                  <img 
+                    src={post.data.heroImage} 
+                    alt={post.data.title} 
+                    class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+                  />
+                </div>
+                <div class="p-6 md:p-8">
+                  <p class="text-accent text-xs font-bold uppercase tracking-wider mb-3">Technology</p>
+                  <h3 class="text-2xl font-serif font-bold text-text-main mb-4 leading-snug group-hover:text-accent transition-colors">
+                    {post.data.title}
+                  </h3>
+                  <div class="flex items-center text-xs text-text-muted font-medium uppercase tracking-wide">
+                    <span>Oct 12, 2026</span>
+                    <span class="mx-2">&bull;</span>
+                    <span>5 min read</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>
